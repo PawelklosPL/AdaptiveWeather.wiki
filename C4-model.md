@@ -1,44 +1,82 @@
 The C4 model is created using the tool: https://structurizr.com/
 
 C1 - General view
-![structurizr-72464-Weatherplatform-SystemContext](https://user-images.githubusercontent.com/9386381/155231282-5ffad932-1919-44b8-8599-b1547d3e977c.png)
+![C1](https://user-images.githubusercontent.com/9386381/155422679-dd3f706a-7efd-47ea-8df3-8c8410a08611.png)
 
-	workspace {
-    model {
-        user = person "User" {
-            description "User with or without an account"
-        }
- 
- 		softwareSystem = softwareSystem "Weather platform" {
-            webapp = container "Web Application" {
-                user -> this "Uses"
+C2 - System view
+![C2](https://user-images.githubusercontent.com/9386381/155422738-0a07e483-7a09-47dc-b368-ce94e5e9428d.png)
+
+C3 - Component view
+![C3](https://user-images.githubusercontent.com/9386381/155422771-0072a0c1-5896-46c4-9a33-f151cbcc09c6.png)
+
+
+    workspace {
+    
+        model {
+            user = person "User" {
+                description "User with or without an account"
             }
-            container "Database" {
-                webapp -> this "Reads from and writes to"
+     
+             softwareSystem = softwareSystem "Weather platform" {
+                desktopApp = container "Desktop application" {
+                    user -> this "Uses"
+                }
+                mobileApp = container "Mobile app" {
+                    user -> this "Uses"
+                }
+                ApiControler = container "Api - Controler" {
+                    InterfaceToDonwloadWeather = component "Interface to donwload weather" "1234" {
+                        this -> desktopApp "Uses [json/https]"
+                        this -> mobileApp "Uses [json/https]"
+                    }
+                    webapp3 = component "Reset Password" {
+                        this -> desktopApp "Uses [json/https]"
+                        this -> mobileApp "Uses [json/https]"
+                    }
+                    securyty = component "Security bridge" {
+                        this -> webapp3 "Uses [json/https]"
+                    }
+                    
+                    DBinterfaceApi = component "Database interface" {
+                        this -> securyty "Get data about user"
+                    }
+                    
+                    desktopApp -> this "Reads from and writes to"
+                    mobileApp -> this "Reads from and writes to"
+                }
+                dataBase = container "Database" {
+                    this -> DBinterfaceApi "read/write"
+                    ApiControler -> this "Read/Write"
+                }
             }
-        }
-        
-        softwareSystemm = softwareSystem "Weather API" {
-                webapp2 = container "Web Application" {
-                this -> softwareSystem "Gets weather information"
+            
+            softwareSystemm = softwareSystem "Weather API" {
+                    webapp2 = container "Web Application" {
+                    ApiControler -> this "Api Call"
+                }
             }
+            
+      
+            
+            
         }
-        
-        
+        views {
+            systemContext softwareSystem {
+                include *
+                autolayout lr
+            }
+    
+            container softwareSystem {
+                include *
+                autolayout lr
+            }
+            
+            component ApiControler {
+                include *
+                autolayout lr
+            }
+    
+            theme default
+        }
+    
     }
-
-    views {
-        systemContext softwareSystem {
-            include *
-            autolayout lr
-        }
-
-        container softwareSystem {
-            include *
-            autolayout lr
-        }
-        
-
-        theme default
-    }
-	}
