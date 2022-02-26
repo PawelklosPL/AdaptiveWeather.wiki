@@ -10,7 +10,7 @@ C3 - Component view
 ![C3](https://user-images.githubusercontent.com/9386381/155422771-0072a0c1-5896-46c4-9a33-f151cbcc09c6.png)
 
 
-    workspace {
+   workspace {
     
         model {
             user = person "User" {
@@ -33,13 +33,30 @@ C3 - Component view
                         this -> desktopApp "Uses [json/https]"
                         this -> mobileApp "Uses [json/https]"
                     }
+                    logIn = component "LogIn" {
+                        this -> desktopApp "Uses [json/https]"
+                        this -> mobileApp "Uses [json/https]"
+                    }
+                    CreateAcc = component "Create account" {
+                        this -> desktopApp "Uses [json/https]"
+                        this -> mobileApp "Uses [json/https]"
+                    }
                     securyty = component "Security bridge" {
                         this -> webapp3 "Uses [json/https]"
+                        this -> logIn "Uses [json/https]"
+                        this -> CreateAcc "Uses [json/https]"
                     }
-                    
-                    DBinterfaceApi = component "Database interface" {
+                      DBinterfaceApi = component "Database interface" {
                         this -> securyty "Get data about user"
                     }
+                    
+                    weatherReasoning = component "Weather inference based on your user profile" {
+                        InterfaceToDonwloadWeather -> this "downloads and sends data from the weather profile"
+                        
+                        DBinterfaceApi -> this "Uses [json/https]"
+                    }
+                    
+                  
                     
                     desktopApp -> this "Reads from and writes to"
                     mobileApp -> this "Reads from and writes to"
@@ -53,6 +70,7 @@ C3 - Component view
             softwareSystemm = softwareSystem "Weather API" {
                     webapp2 = container "Web Application" {
                     ApiControler -> this "Api Call"
+                    weatherReasoning -> this "Uses [json/https]"
                 }
             }
             
