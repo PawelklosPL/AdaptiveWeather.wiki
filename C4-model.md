@@ -7,7 +7,8 @@ C2 - System view
 ![C2](https://user-images.githubusercontent.com/9386381/155422738-0a07e483-7a09-47dc-b368-ce94e5e9428d.png)
 
 C3 - Component view
-![C3](https://user-images.githubusercontent.com/9386381/155422771-0072a0c1-5896-46c4-9a33-f151cbcc09c6.png)
+![C3](https://user-images.githubusercontent.com/9386381/155861648-5219824e-bc16-46ab-8d2d-47f4f391b8c3.png)
+
 
      workspace {    
         model {
