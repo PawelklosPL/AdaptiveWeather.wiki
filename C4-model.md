@@ -9,9 +9,7 @@ C2 - System view
 C3 - Component view
 ![C3](https://user-images.githubusercontent.com/9386381/155422771-0072a0c1-5896-46c4-9a33-f151cbcc09c6.png)
 
-
-   workspace {
-    
+     workspace {    
         model {
             user = person "User" {
                 description "User with or without an account"
